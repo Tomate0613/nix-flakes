@@ -62,7 +62,7 @@ pkgs.stdenv.mkDerivation (
 
         cp -fv ${patchedLockfileYaml} pnpm-lock.yaml
 
-        store=$(pnpm --pm-on-fail warn store path)
+        store=$(pnpm --pm-on-fail=warn store path)
         mkdir -p $(dirname $store)
 
         pnpm config set minimumReleaseAge 0
@@ -76,10 +76,10 @@ pkgs.stdenv.mkDerivation (
           --ignore-scripts \
           --frozen-lockfile \
           --offline \
-          --pm-on-fail warn \
+          --pm-on-fail=warn \
           --fetch-retries 0
 
-        ${lib.optionalString runScripts "pnpm --pm-on-fail warn run --if-present postinstall"}
+        ${lib.optionalString runScripts "pnpm --pm-on-fail=warn run --if-present postinstall"}
 
         runHook postConfigure
       '';
@@ -89,13 +89,13 @@ pkgs.stdenv.mkDerivation (
 
         ${
           if buildCommand != null then
-            "pnpm --pm-on-fail warn run ${buildCommand}"
+            "pnpm --pm-on-fail=warn run ${buildCommand}"
           else
             "
-            pnpm --pm-on-fail warn run --if-present prepare
-            pnpm --pm-on-fail warn run --if-present prebuild
-            pnpm --pm-on-fail warn run --if-present build
-            pnpm --pm-on-fail warn run --if-present prepublishOnly
+            pnpm --pm-on-fail=warn run --if-present prepare
+            pnpm --pm-on-fail=warn run --if-present prebuild
+            pnpm --pm-on-fail=warn run --if-present build
+            pnpm --pm-on-fail=warn run --if-present prepublishOnly
           "
         }
 
