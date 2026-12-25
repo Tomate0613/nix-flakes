@@ -81,8 +81,7 @@ pkgs.stdenv.mkDerivation (
           --ignore-scripts \
           --frozen-lockfile \
           --offline \
-          --pm-on-fail=warn \
-          --fetch-retries=0
+          --pm-on-fail=warn
         set +x
 
         echo abc
