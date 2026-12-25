@@ -72,14 +72,24 @@ pkgs.stdenv.mkDerivation (
         ${lib.optionalString runScripts "pnpm run --if-present preinstall"}
 
         echo "Installing"
+        echo "pnpm executable: $(command -v pnpm)"
+        pnpm --version
+        pnpm install --help >/dev/null
+
+        set -x
         pnpm install \
           --ignore-scripts \
           --frozen-lockfile \
           --offline \
           --pm-on-fail=warn \
           --fetch-retries=0
+        set +x
+
+        echo abc
 
         ${lib.optionalString runScripts "pnpm --pm-on-fail=warn run --if-present postinstall"}
+
+        echo def
 
         runHook postConfigure
       '';
